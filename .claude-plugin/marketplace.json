@@ -1,0 +1,15 @@
+{
+  "name": "nested-skills",
+  "owner": {
+    "name": "Dr Muhammad Aizat Hawari",
+    "url": "https://github.com/cmdaltctr"
+  },
+  "description": "Nested skill folders for Claude Code",
+  "plugins": [
+    {
+      "name": "nested-skills",
+      "source": "./",
+      "description": "Serves SKILL.md files in nested folders under ~/.agents/skills as slash commands and a load tool"
+    }
+  ]
+}
