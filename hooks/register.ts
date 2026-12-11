@@ -141,14 +141,21 @@ export const register: Register = on => {
     if (text === undefined) return { text: `Could not read ${skill.dir}/SKILL.md` }
 
     // The skill goes in as hidden context; the request (or a nudge when there
-    // is none) starts the turn that acts on it.
+    // is none) starts the turn that acts on it. The engine refuses a submit
+    // from a command.run hook unless `consent` marks it as the person's own
+    // typed command. If it is refused anyway, keep the skill loaded and say
+    // so, rather than failing the whole command.
     const args = e.args.trim()
-    void $.prompt.submit({
-      text: args || `Use the ${skill.name} skill loaded above.`,
-      asUser: true,
-    })
+    const started = await $.prompt
+      .submit({
+        text: args || `Use the ${skill.name} skill loaded above.`,
+        asUser: true,
+        consent: `Typed /${skill.name}`,
+      })
+      .then(() => true, () => false)
+    const loaded = `Loaded skill ${skill.name} from ${skill.dir}`
     return {
-      text: `Loaded skill ${skill.name} from ${skill.dir}`,
+      text: started ? loaded : `${loaded}. Send your request as a message to start.`,
       context: [skillContext(skill, stripFrontmatter(text))],
     }
   })

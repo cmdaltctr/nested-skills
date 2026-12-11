@@ -1,6 +1,6 @@
 {
   "name": "nested-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Finds SKILL.md files in nested folders under ~/.agents/skills, serves each as a /<skill-name> slash command, and gives the model a load tool (mcp__nested-skills__load) to fetch them by name or query",
   "author": {
     "name": "Dr Muhammad Aizat Hawari",

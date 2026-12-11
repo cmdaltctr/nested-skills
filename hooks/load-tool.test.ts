@@ -93,3 +93,32 @@ describe('load tool', () => {
     }
   })
 })
+
+// The slash command loads the skill, then submits the request as the person's
+// own turn (with `consent`). The test harness runs the command as a plugin, not
+// a person, so the engine refuses that submit here: the command must still
+// answer, keep the skill as context and tell the person to send a message.
+describe('slash command', () => {
+  const start = async ($: any, on: any) => {
+    mock.env(on, { HOME: '/h' })
+    on('session.start', (_$: any, e: any) => ({ cwd: e.cwd }))
+    on('command.list', () => ({ value: [] }))
+    on('command.register', (_$: any, e: any) => ({ value: { command: e.name } }))
+    on('tool.register', (_$: any, e: any) => ({ value: { tool: `mcp__nested-skills__${e.name}` } }))
+    on('fs.list', (_$: any, e: any) => ({ value: list(e.path) }))
+    on('fs.read', (_$: any, e: any) => {
+      const text = FILES[e.path]
+      if (text === undefined) throw new Error(`no file ${e.path}`)
+      return { value: text }
+    })
+    await $.session.start({ cwd: '/h', surface: null, isInteractive: false })
+  }
+
+  test('keeps the skill loaded when the follow-up prompt is refused', async ($, on) => {
+    await start($, on)
+    const out = await $.command.run({ command: 's-adr', args: 'write up the database choice' })
+    expect(out.text).toContain('Loaded skill s-adr')
+    expect(out.text).toContain('Send your request as a message to start.')
+    expect(out.context?.[0]).toContain('# ADR body')
+  })
+})

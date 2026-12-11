@@ -174,6 +174,7 @@ Skills in subfolders of ~/.agents/skills are not in the Skill tool. Load them wi
 | A skill is under **Skipped** | Another command has the same name. Rename the skill in its `SKILL.md` header. |
 | No `/nested-skills` command | Run `claude --debug`. Look for `hooks module nested-skills@nested-skills loaded`. If the line is missing, run `claude plugin list` and check that the mod is installed and turned on. |
 | The model says `s-adr` is a built-in command | The Skill tool cannot see nested skills. Add the `CLAUDE.md` line from [Usage](#usage). |
+| `/s-adr` shows `Send your request as a message to start.` | Claude Code refused to start the turn for the command. The skill is still loaded: type your request as a normal message. Update to 0.2.1 or later if the skill loads and nothing runs, with no message. |
 
 ## Development
 
